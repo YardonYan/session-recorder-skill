@@ -1,14 +1,14 @@
 <div align="center">
 
-# session-recorder
+# session-recorder-skill
 
-**会话里讲清的偏好、踩过的坑，下次不用再重新说一遍。**
+**一个 Agent Skill：把 AI 会话里反复强调的偏好、踩过的坑和可复用经验沉淀成经验账本，下次同类项目直接召回，不用重新说一遍。**
 
-<img src="assets/hero.svg" alt="session-recorder：把会话中的偏好与踩坑沉淀为可召回的经验条目" width="100%">
+<img src="assets/hero.svg" alt="session-recorder-skill：把会话中的偏好与踩坑沉淀为可召回的经验条目" width="100%">
 
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.0.0-green.svg)](#许可证)
-[![Stars](https://img.shields.io/github/stars/YardonYan/session-recorder?style=social)](https://github.com/YardonYan/session-recorder)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](#许可证)
+[![Stars](https://img.shields.io/github/stars/YardonYan/session-recorder-skill?style=social)](https://github.com/YardonYan/session-recorder-skill)
 [![平台](https://img.shields.io/badge/平台-任意支持%20Skill%20文件的%20AI%20助手-orange.svg)](#适配平台)
 [![依赖](https://img.shields.io/badge/依赖-零外部依赖-brightgreen.svg)](#文件结构)
 
@@ -18,7 +18,7 @@
 
 > 把会话中**下次同类项目大概率还会遇到**的内容留下来：反复强调的口径、审美与排版习惯、被纠正的偏好、通用解法与踩坑判据，按统一四段式写成可召回的经验条目。
 
-A session knowledge recorder: capture reusable issues, pitfalls, and user preferences in a consistent four-part ledger, so later sessions can recall what was decided and what was learned.
+An agent Skill that records reusable preferences, pitfalls, and lessons from AI sessions into a consistent four-part ledger, so later sessions can recall what was decided and what was learned without starting over.
 
 ## 目录
 
@@ -26,7 +26,7 @@ A session knowledge recorder: capture reusable issues, pitfalls, and user prefer
 - [工作方式](#工作方式)
 - [核心能力](#核心能力)
 - [适配平台](#适配平台)
-- [安装](#安装)
+- [接入与调用](#接入与调用)
 - [触发方式](#触发方式)
 - [条目格式](#条目格式)
 - [记什么 / 不记什么](#记什么--不记什么)
@@ -48,7 +48,7 @@ A session knowledge recorder: capture reusable issues, pitfalls, and user prefer
 
 结果是经验散落在聊天记录中，事后翻不出来；就算想记，也常常把一次性操作、临场猜测和噪声一并存进账本。
 
-**session-recorder 解决这两件事**：给出一套清晰的识别清单，判断什么值得留；再用固定的四段式模板和「草稿 → 正式账本」两层落点，让留下来的条目下次能带着症状检索到、照着做。
+**session-recorder-skill 解决这两件事**：给出一套清晰的识别清单，判断什么值得留；再用固定的四段式模板和「草稿 → 正式账本」两层落点，让留下来的条目下次能带着症状检索到、照着做。
 
 <a id="工作方式"></a>
 
@@ -85,50 +85,93 @@ A session knowledge recorder: capture reusable issues, pitfalls, and user prefer
 | --- | --- | --- |
 | Claude Code | `~/.claude/skills` | `.claude/skills` |
 | Codex CLI | `~/.codex/skills` | `.codex/skills` |
+| CodeBuddy / Qoder / Trae | 对应助手约定的用户技能目录 | 对应项目技能目录 |
 | Cursor / 通用 Agent | `~/.cursor/skills` / `~/.agents/skills` | 对应项目 `.cursor` / `.agents` 目录 |
 | 其他助手 | 该助手约定的用户技能目录 | 对应项目技能目录 |
 
 技能按「根下一层叶子目录 + `SKILL.md`」扫描，目录名与 `SKILL.md` 内的 `name` 保持一致。
 
-<a id="安装"></a>
+<a id="接入与调用"></a>
 
-## 安装
+## 接入与调用
 
-### 克隆仓库
+技能本体是一个 `SKILL.md` 规则文件，不含可执行程序。按你使用的 AI 产品，选下面一种方式接入：
+
+### 方式一：CLI / 桌面 Agent 助手（推荐）
+
+先克隆仓库，再把整个目录放进所用助手的技能目录。
 
 ```bash
-git clone https://github.com/YardonYan/session-recorder.git
-```
-
-### 手工放置
-
-把 `session-recorder` 目录整体放到所用助手的用户技能目录下，保持如下结构：
-
-```
-<助手技能目录>/session-recorder/
-├── SKILL.md
-└── README.md
+git clone https://github.com/YardonYan/session-recorder-skill.git
 ```
 
 **Claude Code**
 
 ```bash
-cp -r session-recorder ~/.claude/skills/
+cp -r session-recorder-skill ~/.claude/skills/
 ```
 
 **Codex CLI**
 
 ```bash
-cp -r session-recorder ~/.codex/skills/
+cp -r session-recorder-skill ~/.codex/skills/
 ```
+
+**其他 CLI 助手**：把 `session-recorder-skill/` 目录复制到[适配平台](#适配平台)表中对应助手的技能目录即可。
 
 **Windows（PowerShell）**
 
 ```powershell
-Copy-Item -Recurse session-recorder $env:USERPROFILE\.claude\skills\
+Copy-Item -Recurse session-recorder-skill $env:USERPROFILE\.claude\skills\
 ```
 
-其他助手把目录复制到其约定的技能落点即可。装完重启会话，让助手重新扫描技能目录。
+装完重启会话，让助手重新扫描技能目录。
+
+### 方式二：SDK / 自研 Agent 集成
+
+如果你在自己的 Agent 框架（LangGraph、CrewAI、自研对话循环等）里调用，不需要额外安装包：读取 `SKILL.md` 文本，作为系统规则注入 Agent 上下文即可。
+
+**Python**
+
+```python
+from pathlib import Path
+
+# 1. 读取技能规则（SKILL.md 即技能本体）
+skill_rules = Path("skills/session-recorder-skill/SKILL.md").read_text(encoding="utf-8")
+
+# 2. 注入系统提示，Agent 即按这套规则识别候选、成文与落点
+system_prompt = (
+    "你是一名 AI 助手。下面是必须遵循的技能规则，严格按其判断、成文与落点：\n\n"
+    f"{skill_rules}"
+)
+```
+
+**Node.js / TypeScript**
+
+```js
+import { readFileSync } from "node:fs";
+
+// 1. 读取技能规则
+const skillRules = readFileSync(
+  "skills/session-recorder-skill/SKILL.md",
+  "utf-8",
+);
+
+// 2. 拼进系统提示
+const systemPrompt =
+  "你是一名 AI 助手。下面是必须遵循的技能规则，严格按其判断、成文与落点：\n\n" +
+  skillRules;
+```
+
+要点：
+
+- `SKILL.md` 的 frontmatter（`name` / `description` / `triggers`）用于技能路由与触发识别；正文规则用于约束 Agent 行为。
+- 框架支持技能目录扫描的，直接把仓库放进对应 `skills/` 目录；不支持的，按上面读取文本注入即可。
+- 账本目录（草稿暂存、正式账本）由你的 Agent 运行环境落盘，技能只规定格式与落点，不绑定具体路径。
+
+### 方式三：Web 对话 / 通用助手（手动挂载）
+
+在不支持技能目录的网页版助手里，把 `SKILL.md` 全文粘贴进「自定义指令 / 系统规则 / 知识上下文」框即可生效；触发词与识别清单以文件内说明为准。
 
 <a id="触发方式"></a>
 
@@ -219,11 +262,11 @@ skill: "chinese-web-layout"
 ## 文件结构
 
 ```
-session-recorder/
+session-recorder-skill/
 ├── SKILL.md        # 规则说明、识别清单、四段式模板与红线
 ├── README.md       # 中文说明（本文件）
 ├── CONTRIBUTORS    # 署名
-├── LICENSE         # Apache-2.0 许可证
+├── LICENSE         # MIT 许可证
 └── assets/
     ├── hero.svg          # README 顶部横幅插画
     └── flow-ledger.svg   # 沉淀链路流程示意图
@@ -237,7 +280,7 @@ session-recorder/
 
 按顺序查三件事：
 
-1. **`SKILL.md` 是否在技能目录根层。** 正确结构是 `<助手技能目录>/session-recorder/SKILL.md`，多套一层目录会扫不到。
+1. **`SKILL.md` 是否在技能目录根层。** 正确结构是 `<助手技能目录>/session-recorder-skill/SKILL.md`，多套一层目录会扫不到。
 2. **重启会话。** 多数助手只在启动时扫描技能目录。
 3. **确认目录是该助手真正会扫的落点**，对照[适配平台](#适配平台)表里的路径。
 
@@ -263,6 +306,6 @@ session-recorder/
 
 ## 许可证
 
-**Apache-2.0** —— 自由使用、修改、分发，需保留署名与协议声明。完整条款见 [LICENSE](LICENSE)。
+**MIT** —— 自由使用、修改、分发与商用，保留署名与协议声明即可。完整条款见 [LICENSE](LICENSE)。
 
 Copyright 2026 YardonYan
