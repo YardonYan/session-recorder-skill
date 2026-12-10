@@ -4,6 +4,8 @@
 
 **会话里讲清的偏好、踩过的坑，下次不用再重新说一遍。**
 
+<img src="assets/hero.svg" alt="session-recorder：把会话中的偏好与踩坑沉淀为可召回的经验条目" width="100%">
+
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-1.0.0-green.svg)](#许可证)
 [![Stars](https://img.shields.io/github/stars/YardonYan/session-recorder?style=social)](https://github.com/YardonYan/session-recorder)
@@ -58,14 +60,7 @@ A session knowledge recorder: capture reusable issues, pitfalls, and user prefer
 2. **收尾自查**：会话结束前过一遍本轮对话，判断候选是否满足「下次同类项目大概率再遇到」；依据不足、还在变的留在草稿，下次再判。
 3. **移入正式账本**：想清楚、可复用的条目从草稿移入正式账本，供后续会话检索与召回。
 
-```mermaid
-flowchart LR
-    A[会话命中候选] --> B[写入草稿暂存]
-    B --> C{收尾自查}
-    C -->|成熟可复用| D[移入正式账本]
-    C -->|依据不足| B
-    D --> E[后续会话检索召回]
-```
+<img src="assets/flow-ledger.svg" alt="沉淀链路：会话命中候选 → 草稿暂存 → 收尾自查 → 正式账本召回" width="100%">
 
 > 技能本身是一份规则说明书：被会话加载后，由 AI 按其中规则判断候选、成文、落点。支持钩子（Hook）的助手可在会话收尾自动触发；不支持钩子的助手，靠规则匹配与收尾自查完成。
 
@@ -228,7 +223,10 @@ session-recorder/
 ├── SKILL.md        # 规则说明、识别清单、四段式模板与红线
 ├── README.md       # 中文说明（本文件）
 ├── CONTRIBUTORS    # 署名
-└── LICENSE         # Apache-2.0 许可证
+├── LICENSE         # Apache-2.0 许可证
+└── assets/
+    ├── hero.svg          # README 顶部横幅插画
+    └── flow-ledger.svg   # 沉淀链路流程示意图
 ```
 
 <a id="排错"></a>

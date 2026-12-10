@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FAFAF7"/>
+      <stop offset="1" stop-color="#F1EFE9"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="440" rx="24" fill="url(#bg)"/>
+
+  <!-- 左侧文案 -->
+  <rect x="64" y="72" width="224" height="32" rx="16" fill="#F3D9D2"/>
+  <text x="176" y="93" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="13" font-weight="700" fill="#B04A3F" text-anchor="middle">SESSION RECORDER · v1.0.0</text>
+
+  <text x="64" y="160" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="40" font-weight="700" fill="#1A1916">会话里讲清的偏好和坑</text>
+  <text x="64" y="216" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="40" font-weight="700" fill="#1A1916">下次不用再重新说一遍</text>
+
+  <text x="64" y="266" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="17" font-weight="400" fill="#6B6964">Capture reusable issues, pitfalls and preferences in a four-part ledger.</text>
+
+  <rect x="64" y="312" width="112" height="30" rx="15" fill="#FFFFFF" stroke="#E8E5DF" stroke-width="1.5"/>
+  <text x="120" y="332" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="13" font-weight="600" fill="#3D3B37" text-anchor="middle">六类识别</text>
+  <rect x="188" y="312" width="124" height="30" rx="15" fill="#FFFFFF" stroke="#E8E5DF" stroke-width="1.5"/>
+  <text x="250" y="332" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="13" font-weight="600" fill="#3D3B37" text-anchor="middle">四段式成文</text>
+  <rect x="324" y="312" width="112" height="30" rx="15" fill="#FFFFFF" stroke="#E8E5DF" stroke-width="1.5"/>
+  <text x="380" y="332" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="13" font-weight="600" fill="#3D3B37" text-anchor="middle">两层落点</text>
+
+  <!-- 右侧：会话对话卡片 -->
+  <rect x="640" y="80" width="220" height="280" rx="14" fill="#FFFFFF" stroke="#E8E5DF" stroke-width="1.5"/>
+  <text x="662" y="114" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="15" font-weight="700" fill="#1A1916">会话对话</text>
+
+  <rect x="662" y="138" width="176" height="14" rx="7" fill="#EFECE6"/>
+  <rect x="662" y="166" width="140" height="14" rx="7" fill="#EFECE6"/>
+  <rect x="662" y="194" width="160" height="14" rx="7" fill="#EFECE6"/>
+
+  <text x="662" y="252" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="12" font-weight="400" fill="#6B6964">被纠正的口径</text>
+  <text x="662" y="276" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="12" font-weight="400" fill="#6B6964">反复强调的要求</text>
+  <text x="662" y="300" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="12" font-weight="400" fill="#6B6964">刚踩过的坑</text>
+
+  <!-- 箭头 -->
+  <line x1="884" y1="220" x2="916" y2="220" stroke="#C96442" stroke-width="2.5"/>
+  <path d="M916 214 L926 220 L916 226 Z" fill="#C96442"/>
+
+  <!-- 右侧：经验条目卡片 -->
+  <rect x="940" y="80" width="220" height="280" rx="14" fill="#FFFFFF" stroke="#E8E5DF" stroke-width="1.5"/>
+  <text x="962" y="114" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="15" font-weight="700" fill="#1A1916">经验条目</text>
+
+  <circle cx="966" cy="148" r="5" fill="#C96442"/>
+  <text x="982" y="153" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="13" font-weight="600" fill="#3D3B37">现象</text>
+  <circle cx="966" cy="186" r="5" fill="#C96442"/>
+  <text x="982" y="191" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="13" font-weight="600" fill="#3D3B37">触发条件</text>
+  <circle cx="966" cy="224" r="5" fill="#C96442"/>
+  <text x="982" y="229" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="13" font-weight="600" fill="#3D3B37">修法或绕开</text>
+  <circle cx="966" cy="262" r="5" fill="#C96442"/>
+  <text x="982" y="267" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="13" font-weight="600" fill="#3D3B37">适用范围</text>
+
+  <text x="962" y="320" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="12" font-weight="400" fill="#6B6964">可检索 · 可复用 · 可召回</text>
+</svg>

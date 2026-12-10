@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260">
+  <rect x="0" y="0" width="1200" height="260" rx="20" fill="#FFFFFF" stroke="#E8E5DF" stroke-width="1.5"/>
+
+  <!-- 节点 1 -->
+  <rect x="40" y="55" width="250" height="150" rx="14" fill="#FAFAF7" stroke="#E8E5DF" stroke-width="1.5"/>
+  <circle cx="72" cy="90" r="16" fill="#C96442"/>
+  <text x="72" y="96" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="100" y="96" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="15" font-weight="700" fill="#1A1916">会话命中候选</text>
+  <text x="64" y="140" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="12" font-weight="400" fill="#6B6964">纠正口径、反复强调、</text>
+  <text x="64" y="162" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="12" font-weight="400" fill="#6B6964">习惯偏好、通用踩坑判据</text>
+
+  <line x1="300" y1="130" x2="326" y2="130" stroke="#C96442" stroke-width="2.5"/>
+  <path d="M326 124 L336 130 L326 136 Z" fill="#C96442"/>
+
+  <!-- 节点 2 -->
+  <rect x="345" y="55" width="250" height="150" rx="14" fill="#FAFAF7" stroke="#E8E5DF" stroke-width="1.5"/>
+  <circle cx="377" cy="90" r="16" fill="#C96442"/>
+  <text x="377" y="96" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="405" y="96" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="15" font-weight="700" fill="#1A1916">写入草稿暂存</text>
+  <text x="369" y="140" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="12" font-weight="400" fill="#6B6964">先落草稿目录，不直接</text>
+  <text x="369" y="162" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="12" font-weight="400" fill="#6B6964">进正式账本，避免半成品入库</text>
+
+  <line x1="605" y1="130" x2="631" y2="130" stroke="#C96442" stroke-width="2.5"/>
+  <path d="M631 124 L641 130 L631 136 Z" fill="#C96442"/>
+
+  <!-- 节点 3 -->
+  <rect x="650" y="55" width="250" height="150" rx="14" fill="#FAFAF7" stroke="#E8E5DF" stroke-width="1.5"/>
+  <circle cx="682" cy="90" r="16" fill="#C96442"/>
+  <text x="682" y="96" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="710" y="96" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="15" font-weight="700" fill="#1A1916">收尾自查</text>
+  <text x="674" y="140" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="12" font-weight="400" fill="#6B6964">判断是否下次还会遇到；</text>
+  <text x="674" y="162" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="12" font-weight="400" fill="#6B6964">依据不足的留在草稿</text>
+
+  <line x1="910" y1="130" x2="936" y2="130" stroke="#C96442" stroke-width="2.5"/>
+  <path d="M936 124 L946 130 L936 136 Z" fill="#C96442"/>
+
+  <!-- 节点 4 -->
+  <rect x="955" y="55" width="205" height="150" rx="14" fill="#FFFFFF" stroke="#C96442" stroke-width="1.8"/>
+  <circle cx="987" cy="90" r="16" fill="#C96442"/>
+  <text x="987" y="96" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="1015" y="96" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="15" font-weight="700" fill="#1A1916">正式账本</text>
+  <text x="979" y="140" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="12" font-weight="400" fill="#6B6964">成熟条目归档，供后续</text>
+  <text x="979" y="162" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="12" font-weight="400" fill="#6B6964">会话按症状检索召回</text>
+</svg>
