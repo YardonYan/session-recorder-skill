@@ -167,7 +167,18 @@ const systemPrompt =
 
 - `SKILL.md` 的 frontmatter（`name` / `description` / `triggers`）用于技能路由与触发识别；正文规则用于约束 Agent 行为。
 - 框架支持技能目录扫描的，直接把仓库放进对应 `skills/` 目录；不支持的，按上面读取文本注入即可。
-- 账本目录（草稿暂存、正式账本）由你的 Agent 运行环境落盘，技能只规定格式与落点，不绑定具体路径。
+- 账本目录（草稿暂存、正式账本）由运行环境按[经验账本目录规范](#经验账本目录规范)选择，技能只规定格式与两级落点，不绑定固定绝对路径。
+
+### 经验账本目录规范
+
+沉淀下来的偏好、踩坑与条目存到哪里，按下面优先级选，技能本身不绑定固定绝对路径：
+
+| 层级 | 优先：助手 / 框架自带记忆目录 | 兜底：通用默认 |
+| --- | --- | --- |
+| 全局（跨项目偏好、习惯） | 如 Claude Code `~/.claude/projects/<项目>/memory/` | `~/.agents/memories/`（Windows：`%USERPROFILE%\.agents\memories\`） |
+| 项目级（本项目踩坑、口径） | 各助手项目内记忆目录 | 项目根 `.agents/memories/` |
+
+目录内部统一两级：`pending/` 草稿暂存 + 正式账本。若运行环境支持自定义记忆目录（如 Claude Code 的 `autoMemoryDirectory`），以其配置为准。
 
 ### 方式三：Web 对话 / 通用助手（手动挂载）
 
